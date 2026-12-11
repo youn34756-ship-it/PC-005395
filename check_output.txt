@@ -1,0 +1,25 @@
+Environment: Ubuntu 22.04 under WSL, Python 3.10.12 and Lean 4.35.0.
+
+Original Physics Commons V2 checker against this proof directory
+Command: python3 -I /path/to/official/tasks/PC-005395/tests/verifier/check.py submission
+{"valid": false, "level": null, "milestone": "L0", "score": 0, "objective": null, "improves_record": false, "message": "[Errno 2] No such file or directory: 'submission/witnesses.json'"}
+
+The original checker expects constructive witnesses. This log preserves the format verdict for the nonexistence proof directory.
+
+Independent exact replay
+Command: python3 -I submission/verify.py
+333: 1 exact Shannon contradiction(s) verified
+419: 1 exact Shannon contradiction(s) verified
+612: 1 exact Shannon contradiction(s) verified
+874: 2 exact Shannon contradiction(s) verified
+1313: exact entropy identities for the conditional-law proof verified
+
+Lean audit from the configured Mathlib Lake environment
+Command: lake env lean /path/to/PC-005395/submission/EntropyBounds.lean
+'PC005395.conditionalLaws_factor' depends on axioms: [propext]
+'PC005395.conditionalLaw_constant' does not depend on any axioms
+'PC005395.ray333_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005395.ray419_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005395.ray612_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005395.ray874_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+wall=14.89 seconds
